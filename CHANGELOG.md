@@ -4,6 +4,41 @@ All notable changes to CCNVR are documented here.
 
 这里记录 CCNVR 的所有重要更新。
 
+## [1.1.0] - 2026-11-03
+
+- 新增 支持查看和回放设备本地卡存录像，可按日期和时间段选择录像 — Added view and play recordings stored locally on supported devices by date and time range
+- 新增 支持下载设备录像，并在全局下载中心查看进度、取消任务和保存文件 — Added download device recordings and track progress, cancel tasks, or save completed files from a global download center
+- 新增 支持设备录像倍速播放，以及设备录像、平台录像和实时画面之间切换 — Added play device recordings at different speeds and switch between device recordings, platform recordings, and live video
+- 新增 国标设备支持语音对讲（需要设备本身支持） — Added two-way voice talk for supported GB28181 devices
+- 优化 重新设计录像计划分配：未分配通道移到左侧，每个计划使用独立可展开卡片 — Improved redesigned recording-plan assignment with unassigned channels on the left and expandable cards for each plan
+- 优化 多分屏和录像计划拖拽使用真实通道卡片与视频缩略图，并提升投放区域识别灵敏度 — Improved multi-view and recording-plan drag previews now use real channel cards and video thumbnails, with more responsive drop targets
+- 优化 统一抽屉面板的遮罩、圆角、间距和标题样式 — Improved unified drawer masks, rounded corners, spacing, and title styles
+- 优化 改进设备录像查询、播放和下载流程，提升连续使用时的稳定性 — Improved more reliable device-recording search, playback, and download workflows
+- 优化 加强媒体文件和录像访问保护 — Improved stronger access protection for media files and recordings
+- 修复 修复部分国标摄像头 H.264 直播播放不稳定的问题 — Fixed unstable H.264 live playback on some GB28181 cameras
+- 修复 修复部分国标设备接入、注册和在线状态识别异常 — Fixed registration and online-status issues affecting some GB28181 devices
+- 修复 修复离线通道预览可能影响服务稳定运行的问题 — Fixed offline channel previews could affect service stability
+- 修复 修复录像清理时可能误删事件录像的问题 — Fixed recording cleanup could remove event clips in some cases
+- 修复 修复没有录像的日期仍自动跳到其他时间点的问题 — Fixed dates without recordings could unexpectedly jump to another time
+
+## [1.0.5] - 2026-10-30
+
+- 新增 Docker / Compose 部署支持，提供在线/离线安装包、持久化存储与只读加固配置 — Added docker / Compose deployment support with online/offline packages, persistent storage and read-only hardening
+- 新增 Docker 版本的全局更新提示：登录后检查新版本，并给出对应系统的镜像升级步骤 — Added global update prompt for Docker deployments: check for updates after login and show OS-specific image upgrade steps
+- 新增 Docker 包内置升级脚本，支持 Linux / Windows 主机一键升级 — Added docker packages include upgrade scripts for Linux / Windows hosts
+- 新增 网页快照缓存，减少重复抓图等待并提升预览加载速度 — Added web snapshot cache to reduce repeated capture waits and improve preview loading
+- 优化 设备卡片悬停显示样式支持配置，改善多设备浏览体验 — Improved configurable card hover reveal style for easier multi-device browsing
+- 优化 Docker 包固定镜像版本并加入健康检查，升级和离线部署更稳定 — Improved docker packages pin image versions and include health checks for stable upgrades and offline deployment
+- 修复 媒体服务器重启后，RTMP 推流通道可能被错误标记为离线的问题 — Fixed rTMP push channels could be incorrectly marked offline after the media server restarted
+
+## [1.0.4] - 2026-10-28
+
+- 新增 系统在线升级：检查更新、下载进度、签名校验、一键升级并自动重启 — Added built-in online upgrade: update check, download progress, signature verification, one-click upgrade and automatic restart
+- 新增 标准安装包可直接用于手动升级，不再区分 OTA 包与安装包 — The standard installation package can now be used for manual updates; no separate OTA package is needed
+- 优化 版本更新源切换到 Cloudflare 全球加速，海外访问更快 — Moved the update source to Cloudflare's global network for faster access from overseas
+- 优化 在线升级包仅包含程序与网页，体积约 17MB — The online upgrade package only contains the program and web UI (about 17MB)
+- 修复 更新源未配置或不可达时提示不明确的问题 — Fixed unclear errors when the update source is unset or unreachable
+
 ## [1.0.2] - 2026-10-25
 
 - 新增 电视墙多分屏：支持 4/6/9/16/32 分屏和异型布局，可拖拽换位、关闭单格、云台控制 — Added multi-view video wall with 4/6/9/16/32 and irregular layouts, drag-to-swap, per-pane close and PTZ control
