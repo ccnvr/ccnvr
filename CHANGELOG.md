@@ -4,6 +4,16 @@ All notable changes to CCNVR are documented here.
 
 这里记录 CCNVR 的所有重要更新。
 
+## [1.1.1] - 2026-11-04
+
+- 新增 卡存录像播放与下载支持独立角色权限，可分别控制设备录像回放和导出，不影响平台录像权限 — Added SD-card playback and download now have separate role permissions, so device recording playback and export can be controlled independently from platform recordings
+- 新增 国标设备直播页增加卡存录像入口，可直接切换到设备录像时间轴 — Added live view for GB28181 devices now includes a direct SD-card recording entry
+- 优化 平台录像时间轴改用录像分片的真实时间，跨重连、空档和跨天时也能显示对应日期时间 — Improved platform playback now uses the actual timestamps of recording segments, keeping the correct date and time across reconnects, gaps, and day boundaries
+- 修复 拖动或切换录像时间轴时，播放头可能先回弹再跳到目标位置的问题 — Fixed the playback cursor could briefly jump back before moving to the selected recording time
+- 修复 新浏览器打开下载中心时会自动下载已有完成的录像，现在只自动保存本浏览器发起的待下载任务 — Fixed opening the download center in a new browser could automatically download previously completed recordings; only pending downloads initiated in that browser are now auto-saved
+- 修复 父设备已不存在的历史孤儿通道会显示成异常设备且无法删除的问题 — Fixed legacy channels without a parent device could appear as broken devices and could not be deleted
+- 修复 打开管理页面时下载中心初始化异常可能导致侧边栏加载失败的问题 — Fixed download-center initialization could fail while loading the management interface and prevent the sidebar from rendering
+
 ## [1.1.0] - 2026-11-03
 
 - 新增 支持查看和回放设备本地卡存录像，可按日期和时间段选择录像 — Added view and play recordings stored locally on supported devices by date and time range
