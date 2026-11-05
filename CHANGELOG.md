@@ -4,6 +4,17 @@ All notable changes to CCNVR are documented here.
 
 这里记录 CCNVR 的所有重要更新。
 
+## [1.2.0] - 2026-11-05
+
+- 新增 集成可选 AI 视频分析能力，支持多路 RTSP 通道、人员入侵检测、画面变化检测、共享推理、硬件解码和可选 NVIDIA GPU 加速 — Added optional AI video analysis now supports multiple RTSP channels, person-intrusion detection, scene-change detection, shared inference, hardware decoding, and optional NVIDIA GPU acceleration
+- 新增 设置中心增加 AI 分析配置，可按通道分别启停人员入侵和画面变化检测，并提供运行状态与资源概览 — Added aI analysis settings are available in Settings, with separate per-channel controls for person intrusion and scene change plus runtime and resource overviews
+- 新增 添加摄像头向导支持录像方案配置，并在 AI 分析已启用时继续配置通道分析规则 — Added the add-camera wizard can configure a recording plan and continues to channel analysis rules when AI analysis is enabled
+- 新增 统一告警中心支持 AI、GB28181 和 ONVIF 告警，可从告警列表直接跳转到对应录像位置 — Added the unified alarm center now includes AI, GB28181, and ONVIF alarms, with a direct playback action for each alarm
+- 新增 平台录像时间轴可显示 AI 和摄像机告警区间，支持悬浮查看快照、按时间聚合告警和使用不同颜色区分类型 — Added the platform playback timeline displays AI and camera alarm ranges with snapshot hover cards, time-based alarm aggregation, and type-specific colors
+- 优化 修复 AI 任务停止或服务中断时结束事件可能丢失、告警长期显示为进行中的问题 — Improved aI event completion is more reliable, preventing alarms from remaining active after a task stops or the service is interrupted
+- 优化 GB28181 告警使用设备上报时间，并在录像时间轴中按瞬时告警准确显示 — Improved gB28181 alarms now use the device-reported time and appear accurately as instant alarms on the playback timeline
+- 优化 精简 Windows AI 运行依赖并降低分析服务的 CPU 和内存占用 — Improved windows AI runtime dependencies were reduced, and analysis CPU and memory usage were lowered
+
 ## [1.1.1] - 2026-11-04
 
 - 新增 卡存录像播放与下载支持独立角色权限，可分别控制设备录像回放和导出，不影响平台录像权限 — Added SD-card playback and download now have separate role permissions, so device recording playback and export can be controlled independently from platform recordings
