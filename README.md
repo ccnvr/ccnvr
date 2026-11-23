@@ -94,19 +94,24 @@ Stop with `./stop.sh`. All default ports are above 1024, so `./start.sh` does no
 
 ### Docker
 
+Production deployments (Linux) use host networking and a single `/data` volume:
+
 ```bash
-docker run -d --name ccnvr --restart always \
-  -p 16188:16188 \
-  -p 15060:15060/tcp -p 15060:15060/udp \
-  -p 31100-31200:31100-31200/tcp -p 31100-31200:31100-31200/udp \
-  -v /opt/ccnvr/configs:/opt/media/bin/configs \
-  -v /opt/ccnvr/records:/opt/media/bin/records \
+docker run -d --name ccnvr --restart unless-stopped \
+  --network host \
+  -e TZ=Asia/Shanghai \
+  -e CCNVR_SIP_HOST=<lan-or-public-ip> \
+  -e CCNVR_MEDIA_SDPIP=<lan-or-public-ip> \
+  -v ccnvr-data:/data \
+  -v /srv/ccnvr/records:/data/records \
   ccnvr/ccnvr:latest
 ```
 
-- `configs` holds the config, database, machine ID and license — always mount it.
-- GB28181 requires **UDP 15060**, in the host firewall and the cloud security group.
-- ONVIF discovery needs `--network host` on Linux; on Windows/macOS add cameras by RTSP URL.
+- `/data` holds the config, database, machine ID, license and logs — always mount it.
+- The container runs as a non-root user; set `PUID` / `PGID` to match your storage ownership.
+- Host networking keeps GB28181 RTP, SIP and ONVIF discovery working; block 16198 (internal media API) in the firewall.
+- Without host networking, publish 16188/tcp, 15060/tcp+udp, 31100-31200/tcp+udp. ONVIF discovery and WebRTC work best with host networking.
+- Upgrades are image upgrades: stop the container, back up `/data`, pull the new tag, start it again.
 
 ## Ports
 

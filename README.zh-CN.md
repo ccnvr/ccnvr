@@ -94,19 +94,24 @@ sudo ./start.sh service    # 可选：安装 systemd 服务，开机自启
 
 ### Docker
 
+Linux 生产环境推荐 host 网络 + 单个 `/data` 持久化卷：
+
 ```bash
-docker run -d --name ccnvr --restart always \
-  -p 16188:16188 \
-  -p 15060:15060/tcp -p 15060:15060/udp \
-  -p 31100-31200:31100-31200/tcp -p 31100-31200:31100-31200/udp \
-  -v /opt/ccnvr/configs:/opt/media/bin/configs \
-  -v /opt/ccnvr/records:/opt/media/bin/records \
+docker run -d --name ccnvr --restart unless-stopped \
+  --network host \
+  -e TZ=Asia/Shanghai \
+  -e CCNVR_SIP_HOST=<内网或公网IP> \
+  -e CCNVR_MEDIA_SDPIP=<内网或公网IP> \
+  -v ccnvr-data:/data \
+  -v /srv/ccnvr/records:/data/records \
   ccnvr/ccnvr:latest
 ```
 
-- `configs` 存放配置、数据库、机器码和授权，必须挂载。
-- GB28181 需要放行 **UDP 15060**，主机防火墙和云安全组都要配置。
-- ONVIF 自动发现需要 `--network host`（Linux）；Windows / macOS 请用 RTSP 地址添加。
+- `/data` 存放配置、数据库、机器码、授权和日志，必须挂载。
+- 容器内以非 root 用户运行，用 `PUID` / `PGID` 对齐录像目录属主。
+- host 网络下 GB28181 SIP/RTP 与 ONVIF 发现开箱即用；需要在防火墙拒绝 16198（内部媒体 API）。
+- 不使用 host 网络时，映射 16188/tcp、15060/tcp+udp、31100-31200/tcp+udp；ONVIF 发现与 WebRTC 建议使用 host 网络。
+- 升级方式即替换镜像：停容器、备份 `/data`、拉取新 tag、重新启动。
 
 ## 端口
 

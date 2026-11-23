@@ -4,6 +4,17 @@ All notable changes to CCNVR are documented here.
 
 这里记录 CCNVR 的所有重要更新。
 
+## [1.2.59] - 2026-11-23
+
+- 新增 发布飞牛 fnOS 原生应用，支持在 x86_64 飞牛设备上手动安装 .fpk，无需 Docker — Added a native Feiniu fnOS app for x86_64 devices, installed manually as an `.fpk` without Docker
+- 新增 飞牛版内置 CCAI 视频分析、MediaServer 和 ffmpeg，由飞牛应用中心统一管理启停与升级 — Added CCAI, MediaServer and ffmpeg to the fnOS package while fnOS App Center manages its lifecycle and upgrades
+- 新增 接入小米/米家摄像头，支持二维码登录、云台、双向对讲和分辨率切换 — Added Xiaomi / Mi Home camera support with QR login, PTZ, two-way audio and resolution switching
+- 新增 AI 分析支持陌生人事件生命周期、结构化人脸证据、烟火检测和按目标跟踪的区域入侵告警 — Added stranger incident lifecycles, structured face evidence, fire/smoke detection and per-track intrusion alarms to AI analysis
+- 新增 GB28181 级联支持目录订阅、录像回放、录像下载、通道共享和测试连接 — Added catalog subscription, recording playback/download, channel sharing and connection tests to GB28181 cascade
+- 优化 改善 H.265 浏览器播放、WebAssembly 自动回退、HLS-TS 录像兼容和直播音频清晰度 — Improved H.265 browser playback, automatic WebAssembly fallback, HLS-TS recording compatibility and live audio clarity
+- 优化 改善小米设备在线状态、编辑、取流稳定性和双向对讲音频质量 — Improved Xiaomi online status, editing, stream ingestion and two-way audio quality
+- 优化 更新多分屏、告警详情、设备卡片和首页加载页面的交互体验 — Refined multi-view, alarm details, device cards and the web loading experience
+
 ## [1.2.0] - 2026-11-05
 
 - 新增 集成可选 AI 视频分析能力，支持多路 RTSP 通道、人员入侵检测、画面变化检测、共享推理、硬件解码和可选 NVIDIA GPU 加速 — Added optional AI video analysis now supports multiple RTSP channels, person-intrusion detection, scene-change detection, shared inference, hardware decoding, and optional NVIDIA GPU acceleration
