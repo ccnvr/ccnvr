@@ -23,7 +23,7 @@
 <p align="center">
   <a href="https://github.com/ccnvr/ccnvr/releases/latest"><img src="https://img.shields.io/github/v/release/ccnvr/ccnvr?style=flat-square&label=release&color=0b7bd6" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-proprietary-6b7280?style=flat-square" alt="License"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Docker-0b7bd6?style=flat-square" alt="Platforms">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Docker%20%7C%20fnOS-0b7bd6?style=flat-square" alt="Platforms">
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@ CCNVR is a self-hosted network video recorder for small and mid-size deployments
 
 This repository distributes releases only; CCNVR is proprietary and the source is not published.
 
-![CCNVR architecture](assets/architecture-en.png)
+![CCNVR architecture](assets/architecture_en.png)
 
 ## Live demo
 
@@ -58,7 +58,7 @@ Shared instance — please don't change the password or delete devices.Some feat
 | **Codec** | H.264 / H.265, including in-browser H.265 |
 | **Alarms & events** | GB28181 alarms, AI events, snapshots, webhook |
 | **Access control** | Users, roles, per-channel permissions |
-| **Deployment** | Windows, Linux, Docker |
+| **Deployment** | Windows, Linux, Docker, native Feiniu fnOS (x86_64) |
 
 ## Screenshots
 
@@ -112,6 +112,18 @@ docker run -d --name ccnvr --restart unless-stopped \
 - Host networking keeps GB28181 RTP, SIP and ONVIF discovery working; block 16198 (internal media API) in the firewall.
 - Without host networking, publish 16188/tcp, 15060/tcp+udp, 31100-31200/tcp+udp. ONVIF discovery and WebRTC work best with host networking.
 - Upgrades are image upgrades: stop the container, back up `/data`, pull the new tag, start it again.
+
+### Feiniu fnOS (x86_64)
+
+CCNVR v1.2.59 introduced a native fnOS app. The package includes CCAI video analysis and runs without Docker.
+
+1. Select **fnOS** on the [download page](https://ccnvr.com/down) and download `ccnvr-v<version>-x86.fpk`.
+2. On the fnOS desktop, open **App Center → Manual installation** and upload the `.fpk` file.
+3. Open **CCNVR** from the fnOS desktop to launch the first-run setup wizard.
+
+Use **App Center** to start and stop CCNVR. To upgrade, download the new `.fpk` and install it through **App Center**. In-app self-upgrade is disabled for the native package.
+
+[Full fnOS installation guide](https://ccnvr.com/docs/getting-started#fnos-deployment)
 
 ## Ports
 

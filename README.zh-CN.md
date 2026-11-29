@@ -23,7 +23,7 @@
 <p align="center">
   <a href="https://github.com/ccnvr/ccnvr/releases/latest"><img src="https://img.shields.io/github/v/release/ccnvr/ccnvr?style=flat-square&label=release&color=0b7bd6" alt="最新版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-proprietary-6b7280?style=flat-square" alt="授权"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Docker-0b7bd6?style=flat-square" alt="支持平台">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Docker%20%7C%20fnOS-0b7bd6?style=flat-square" alt="支持平台">
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@ CCNVR 是一套开箱即用的自托管网络录像机，面向中小型场景�
 
 本仓库只发布安装包；CCNVR 为闭源软件，不提供源代码。
 
-![CCNVR 系统架构](assets/architecture-zh.png)
+![CCNVR 系统架构](assets/architecture_zh.png)
 
 ## 在线演示
 
@@ -58,7 +58,7 @@ CCNVR 是一套开箱即用的自托管网络录像机，面向中小型场景�
 | **编码**       | H.264 / H.265，支持浏览器内 H.265 解码            |
 | **报警与事件** | GB28181 报警、AI 事件、抓图、Webhook              |
 | **权限**       | 多用户、角色、按通道授权                          |
-| **部署**       | Windows、Linux、Docker                            |
+| **部署**       | Windows、Linux、Docker、飞牛 fnOS 原生应用（x86_64） |
 
 ## 界面截图
 
@@ -112,6 +112,18 @@ docker run -d --name ccnvr --restart unless-stopped \
 - host 网络下 GB28181 SIP/RTP 与 ONVIF 发现开箱即用；需要在防火墙拒绝 16198（内部媒体 API）。
 - 不使用 host 网络时，映射 16188/tcp、15060/tcp+udp、31100-31200/tcp+udp；ONVIF 发现与 WebRTC 建议使用 host 网络。
 - 升级方式即替换镜像：停容器、备份 `/data`、拉取新 tag、重新启动。
+
+### 飞牛 fnOS（x86_64）
+
+从 v1.2.59 起，CCNVR 支持飞牛 fnOS 原生安装。安装包内置 CCAI 视频分析，无需 Docker。
+
+1. 在[官网下载页](https://ccnvr.com/zh-Hans/down)选择 **fnOS**，下载 `ccnvr-v<版本>-x86.fpk`。
+2. 在飞牛桌面打开 **应用中心 → 手动安装**，上传 `.fpk` 文件。
+3. 安装完成后，从飞牛桌面打开 **CCNVR**，按首次初始化向导完成设置。
+
+通过飞牛**应用中心**启动和停止 CCNVR。升级时下载新版 `.fpk`，再通过**应用中心**安装。飞牛原生版关闭了 CCNVR 页面内的自升级功能。
+
+[查看飞牛完整安装指南](https://ccnvr.com/zh-Hans/docs/getting-started#fnos-deployment)
 
 ## 端口
 
